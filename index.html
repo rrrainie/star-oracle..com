@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Oracle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="sky">
+
+  <!-- The sky: stars, nebula, your star, the zodiac ring. Everything is drawn on this canvas. -->
+  <canvas id="sky"></canvas>
+  <div id="omen" class="omen" aria-live="polite"></div>
+
+  <header class="top">
+    <div class="brand">
+      <p class="brand-name">Star Oracle</p>
+      <button id="sound-btn" class="ghost" type="button" aria-pressed="false">Sound: off</button>
+      <button id="nav-btn" class="ghost" type="button">Draw a card</button>
+    </div>
+    <p id="hint" class="hint"></p>
+    <div class="moon-now">
+      <canvas id="moon-icon" width="88" height="88"></canvas>
+      <span id="moon-text"></span>
+    </div>
+  </header>
+
+  <!-- State 2: birth details -->
+  <section id="portal" class="panel portal" aria-label="Birth details">
+    <button id="portal-close" class="close" type="button" aria-label="Close">&times;</button>
+    <h2>Where were you when the sky was counting?</h2>
+    <form id="birth-form" autocomplete="off">
+      <label>Birthday
+        <input id="birth-date" type="date" min="1900-01-01" max="2100-12-31" required>
+      </label>
+      <label>Birth time
+        <input id="birth-time" type="time" value="12:00">
+      </label>
+      <label class="check"><input id="no-time" type="checkbox"> I do not know my birth time</label>
+      <label class="city">Birth city
+        <input id="birth-city" type="text" placeholder="Start typing, e.g. Toronto">
+        <ul id="city-list" class="city-list"></ul>
+      </label>
+      <p id="form-note" class="note"></p>
+      <button class="primary" type="submit">Find my star</button>
+    </form>
+  </section>
+
+  <!-- State 4: your chart -->
+  <aside id="chart" class="panel chart" aria-label="Your chart">
+    <h2>The sky you were born under</h2>
+    <ul id="chart-list" class="chart-list"></ul>
+    <p id="chart-note" class="note"></p>
+    <div class="row">
+      <button id="chart-draw" class="primary" type="button">Draw a card</button>
+      <button id="chart-sky" class="ghost" type="button">Back to the sky</button>
+    </div>
+  </aside>
+
+  <!-- State 5: the deck, half hidden at the bottom -->
+  <div id="deck" class="deck" aria-label="Tarot deck"></div>
+
+  <!-- The card you drew -->
+  <div id="drawn-wrap" class="drawn-wrap">
+    <div id="flip" class="flip">
+      <div class="face front" id="drawn-front"></div>
+      <div class="face back" id="drawn-back"></div>
+    </div>
+  </div>
+
+  <!-- State 6: the reading -->
+  <aside id="reading" class="panel reading" aria-label="Your reading">
+    <p id="r-spread" class="spread"></p>
+    <h2 id="r-name"></h2>
+    <p id="r-orient" class="orient"></p>
+    <p id="r-keys" class="keys"></p>
+    <p id="r-meaning" class="meaning"></p>
+    <p id="r-personal" class="personal"></p>
+    <div class="row">
+      <button id="r-again" class="primary" type="button">Draw another</button>
+      <button id="r-sky" class="ghost" type="button">Return to the sky</button>
+    </div>
+  </aside>
+
+  <footer class="credit">For entertainment only. Constellations are stylised. Geocoding: Open-Meteo.</footer>
+
+  <!-- EN: load order matters: astro (maths) > tarot (cards) > script (everything else). 中文:加载顺序不能乱 -->
+<script src="astro.js"></script>
+  <script src="tarot.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
